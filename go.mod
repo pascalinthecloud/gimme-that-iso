@@ -2,7 +2,7 @@ module gimme-that-iso
 
 go 1.24.0
 
-toolchain go1.24.11
+toolchain go1.27.5
 
 require github.com/schollz/progressbar/v3 v3.18.0
 

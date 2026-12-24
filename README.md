@@ -93,7 +93,8 @@ Set `gpg_fingerprint` to the fingerprint published by the distribution. Otherwis
 
 A single `*` in the file name of `url` stands for a version number, such as `13.2.0`, `9.1-1` or
 `2026.12.01`. The newest match in the signed checksum file is downloaded. Betas and release candidates
-never match, and neither do other flavours such as `debian-edu-13.2.0-amd64-netinst.iso`.
+never match, and neither do other flavours such as `debian-edu-13.2.0-amd64-netinst.iso`. To stay on
+one major version, include it in the name, as in `proxmox-ve_9.*.iso`.
 
 This needs `checksum_signed` or `checksum_embedded`. For `iso_signed`, there is no signed list of
 versions, so give the exact file name.

@@ -29,6 +29,11 @@ func TestFind(t *testing.T) {
 			"proxmox-ve_9.1-1.iso",
 		},
 		{
+			"skips other architectures and keeps the major version", "proxmox-ve_9.*.iso",
+			[]string{"proxmox-ve_9.2-1.iso", "proxmox-ve_9.3-1.iso", "proxmox-ve_9.4-1-arm64.iso", "proxmox-ve_10.0-1.iso"},
+			"proxmox-ve_9.3-1.iso",
+		},
+		{
 			"supports dates", "archlinux-*-x86_64.iso",
 			[]string{"archlinux-2026.09.01-x86_64.iso", "archlinux-2026.12.01-x86_64.iso"},
 			"archlinux-2026.12.01-x86_64.iso",

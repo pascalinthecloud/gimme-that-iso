@@ -2,10 +2,20 @@
   "isos": [
     {
       "name": "Debian Netinstall",
-      "url": "https://cdimage.debian.org/cdimage/release/current/amd64/iso-cd/debian-13.2.0-amd64-netinst.iso",
+      "url": "https://cdimage.debian.org/cdimage/release/current/amd64/iso-cd/debian-*-amd64-netinst.iso",
       "signature_url": "https://cdimage.debian.org/cdimage/release/current/amd64/iso-cd/SHA512SUMS.sign",
       "checksum_file_url": "https://cdimage.debian.org/cdimage/release/current/amd64/iso-cd/SHA512SUMS",
-      "gpg_key_url": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xDA87E80D6294BE9B",
+      "gpg_key_url": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xDF9B9C49EAA9298432589D76DA87E80D6294BE9B",
+      "gpg_fingerprint": "DF9B 9C49 EAA9 2984 3258 9D76 DA87 E80D 6294 BE9B",
+      "verification_type": "checksum_signed"
+    },
+    {
+      "name": "Ubuntu 24.04 LTS Desktop",
+      "url": "https://releases.ubuntu.com/24.04/ubuntu-*-desktop-amd64.iso",
+      "signature_url": "https://releases.ubuntu.com/24.04/SHA256SUMS.gpg",
+      "checksum_file_url": "https://releases.ubuntu.com/24.04/SHA256SUMS",
+      "gpg_key_url": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x843938DF228D22F7B3742BC0D94AA3F0EFE21092",
+      "gpg_fingerprint": "8439 38DF 228D 22F7 B374 2BC0 D94A A3F0 EFE2 1092",
       "verification_type": "checksum_signed"
     },
     {
@@ -13,28 +23,9 @@
       "url": "https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/x86_64/alpine-standard-3.20.0-x86_64.iso",
       "signature_url": "https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/x86_64/alpine-standard-3.20.0-x86_64.iso.asc",
       "checksum_file_url": "https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/x86_64/alpine-standard-3.20.0-x86_64.iso.sha256",
-      "gpg_key_url": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x293ACD0907D9495A",
+      "gpg_key_url": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x0482D84022F52DF1C4E7CD43293ACD0907D9495A",
+      "gpg_fingerprint": "0482 D840 22F5 2DF1 C4E7 CD43 293A CD09 07D9 495A",
       "verification_type": "iso_signed"
-    },
-    {
-      "name": "Proxmox VE 9.1-1",
-      "url": "https://enterprise.proxmox.com/iso/proxmox-ve_9.1-1.iso",
-      "signature_url": "https://enterprise.proxmox.com/iso/SHA256SUMS.asc",
-      "checksum_file_url": "https://enterprise.proxmox.com/iso/SHA256SUMS",
-      "gpg_key_url": "https://enterprise.proxmox.com/debian/proxmox-archive-keyring-trixie.gpg",
-      "verification_type": "checksum_signed"
-    },
-    {
-      "name": "Fedora 43 Workstation",
-      "url": "https://ftp.uni-stuttgart.de/fedora/releases/43/Workstation/x86_64/iso/Fedora-Workstation-Live-43-1.6.x86_64.iso",
-      "signature_url": "https://ftp.uni-stuttgart.de/fedora/releases/43/Workstation/x86_64/iso/Fedora-Workstation-43-1.6-x86_64-CHECKSUM",
-      "checksum_file_url": "https://ftp.uni-stuttgart.de/fedora/releases/43/Workstation/x86_64/iso/Fedora-Workstation-43-1.6-x86_64-CHECKSUM",
-      "gpg_key_url": "https://fedoraproject.org/fedora.gpg",
-      "verification_type": "checksum_embedded"
-    },
-    {
-      "name": "Ubuntu 24.04.3 LTS",
-      "url": "https://releases.ubuntu.com/24.04.3/ubuntu-24.04.3-desktop-amd64.iso"
     }
   ]
 }

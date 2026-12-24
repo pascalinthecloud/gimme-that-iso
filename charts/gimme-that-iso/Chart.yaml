@@ -1,0 +1,10 @@
+apiVersion: v2
+name: gimme-that-iso
+description: Downloads Linux ISOs on a schedule and verifies their authenticity
+type: application
+# The release workflow overrides both versions with the Git tag.
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/pascalinthecloud/gimme-that-iso
+sources:
+  - https://github.com/pascalinthecloud/gimme-that-iso

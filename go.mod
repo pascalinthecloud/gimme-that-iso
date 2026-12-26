@@ -1,16 +1,13 @@
-module gimme-that-iso
+module github.com/pascalinthecloud/gimme-that-iso
 
-go 1.24.0
+go 1.26.0
 
-toolchain go1.24.11
+toolchain go1.27.5
 
-require github.com/schollz/progressbar/v3 v3.18.0
+require github.com/ProtonMail/go-crypto v1.5.2
 
 require (
-	github.com/clipperhouse/uax29/v2 v2.3.0 // indirect
-	github.com/mattn/go-runewidth v0.0.19 // indirect
-	github.com/mitchellh/colorstring v0.0.0-20190213212951-d06e56a500db // indirect
-	github.com/rivo/uniseg v0.4.7 // indirect
-	golang.org/x/sys v0.39.0 // indirect
-	golang.org/x/term v0.28.0 // indirect
+	github.com/cloudflare/circl v1.6.5 // indirect
+	golang.org/x/crypto v0.62.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 )

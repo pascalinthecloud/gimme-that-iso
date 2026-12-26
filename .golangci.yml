@@ -1,0 +1,19 @@
+version: "2"
+linters:
+  enable:
+    - errorlint
+    - gosec
+    - misspell
+    - revive
+    - unconvert
+  exclusions:
+    presets:
+      - common-false-positives
+    rules:
+      # Paths come from the user's own flags and configuration, and downloads
+      # are meant to be readable by other users.
+      - linters: [gosec]
+        text: "G(301|302|304|306|703|704):"
+formatters:
+  enable:
+    - gofmt

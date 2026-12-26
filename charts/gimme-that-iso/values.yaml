@@ -1,0 +1,58 @@
+# ISOs to download. See the README for all fields. Setting this replaces the whole list.
+isos:
+  - name: Debian Netinstall
+    url: https://cdimage.debian.org/cdimage/release/current/amd64/iso-cd/debian-*-amd64-netinst.iso
+    signature_url: https://cdimage.debian.org/cdimage/release/current/amd64/iso-cd/SHA512SUMS.sign
+    checksum_file_url: https://cdimage.debian.org/cdimage/release/current/amd64/iso-cd/SHA512SUMS
+    gpg_key_url: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xDF9B9C49EAA9298432589D76DA87E80D6294BE9B
+    gpg_fingerprint: DF9B 9C49 EAA9 2984 3258 9D76 DA87 E80D 6294 BE9B
+    verification_type: checksum_signed
+
+# Number of concurrent downloads.
+workers: 4
+
+# When to run, in cron syntax. The time zone defaults to that of the cluster.
+schedule: "0 2 * * *"
+timeZone: ""
+suspend: false
+
+# Retries of a failed run. Files that already verify are not downloaded again.
+backoffLimit: 2
+successfulJobsHistoryLimit: 1
+failedJobsHistoryLimit: 3
+
+persistence:
+  # Use an existing claim instead of creating one.
+  existingClaim: ""
+  storageClass: ""
+  accessMode: ReadWriteOnce
+  # Old versions are not deleted, so leave room for several of them.
+  size: 50Gi
+
+image:
+  repository: ghcr.io/pascalinthecloud/gimme-that-iso
+  # Defaults to the version of the chart.
+  tag: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+# Additional environment variables, for example HTTPS_PROXY.
+env: []
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  fsGroup: 65532
+  fsGroupChangePolicy: OnRootMismatch
+  seccompProfile:
+    type: RuntimeDefault
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

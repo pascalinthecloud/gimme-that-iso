@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "gimme-that-iso.fullname" . }}
+  labels:
+    {{- include "gimme-that-iso.labels" . | nindent 4 }}
+data:
+  isos.json: |
+    {{- dict "isos" (required "isos must not be empty" .Values.isos) | toPrettyJson | nindent 4 }}

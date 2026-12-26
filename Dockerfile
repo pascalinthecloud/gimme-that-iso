@@ -1,34 +1,17 @@
-# ---- Builder Stage ----
-FROM golang:1.24-alpine AS builder
-
-# Set the Current Working Directory inside the container
-WORKDIR /app
-
-# Copy go mod and sum files
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS builder
+WORKDIR /src
 COPY go.mod go.sum ./
-
-# Download all dependencies. Dependencies will be cached if the go.mod and go.sum files are not changed
 RUN go mod download
+COPY cmd ./cmd
+COPY internal ./internal
+ARG TARGETOS TARGETARCH VERSION=dev
+RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
+    go build -trimpath -ldflags="-s -w -X main.version=$VERSION" -o /gimme-that-iso ./cmd/gimme-that-iso
 
-# Copy the source code
-COPY . .
-
-# Build the Go app
-# -ldflags="-w -s" reduces the size of the binary by removing debug information.
-# CGO_ENABLED=0 creates a statically linked binary.
-RUN CGO_ENABLED=0 go build -ldflags="-w -s" -o /gimme-that-iso ./cmd/gimme-that-iso
-
-# ---- Final Stage ----
-FROM alpine:latest
-
-# Install gnupg for GPG verification
-RUN apk --no-cache add gnupg
-
-# Copy the Pre-built binary file from the previous stage
-COPY --from=builder /gimme-that-iso /gimme-that-iso
-
-# Set the entrypoint
-ENTRYPOINT ["/gimme-that-iso"]
-
-# Default command can be overridden
-CMD ["--help"]
+# Contains CA certificates and runs as user 65532.
+FROM gcr.io/distroless/static-debian13:nonroot
+COPY --from=builder /gimme-that-iso /usr/local/bin/gimme-that-iso
+# The configuration is read from /app/isos.json unless --config is given.
+WORKDIR /app
+ENTRYPOINT ["/usr/local/bin/gimme-that-iso"]
+CMD ["--download-dir=/downloads"]
